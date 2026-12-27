@@ -183,16 +183,25 @@ async function start(){
  catch(e){say('Kamera tidak tersedia di sini. Buka lewat Chrome dan izinkan kamera, atau upload foto.');return false}
 }
 function crop(src,w,h,m){const o=document.createElement('canvas');o.width=1040;o.height=780;const g=o.getContext('2d'),k=Math.max(1040/w,780/h);if(m){g.translate(1040,0);g.scale(-1,1)}g.drawImage(src,(1040-w*k)/2,(780-h*k)/2,w*k,h*k);return o}
+const senter=()=>{try{return!!stream.getVideoTracks()[0].getCapabilities().torch}catch(e){return false}};
+async function lampu(){
+ const tr=stream.getVideoTracks()[0];
+ if(senter())try{await tr.applyConstraints({advanced:[{torch:true}]});await wait(700);return()=>tr.applyConstraints({advanced:[{torch:false}]}).catch(()=>{})}catch(e){}
+ if(face!='user'){say('Senter gak bisa dinyalain di HP/browser ini.');return()=>{}}
+ const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#fff;z-index:2147483647';document.body.append(d);await wait(800);return()=>d.remove()
+}
 async function snap(list){
  if(busy||(!stream&&!await start())||!v.videoWidth)return;
  busy=1;
+ if(flash&&face=='user'&&!senter())document.documentElement.requestFullscreen?.()?.catch(()=>{});
  for(const i of list){
   sel=i;draw();
   for(let t=timer;t;t--){$('#count').textContent=t;beep(660);await wait(1000)}
   $('#count').textContent='';
-  beep(1200);if(flash)$('#flash').animate([{opacity:1},{opacity:0}],400);
-  shots[i]=crop(v,v.videoWidth,v.videoHeight,mir);draw();await wait(600)
+  const mati=flash?await lampu():null;beep(1200);
+  shots[i]=crop(v,v.videoWidth,v.videoHeight,mir);mati?.();draw();await wait(600)
  }
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  busy=0;sel=Math.max(0,shots.indexOf(null));draw()
 }
 async function save(blob,name){
