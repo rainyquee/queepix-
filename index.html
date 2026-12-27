@@ -74,13 +74,13 @@ footer{background:linear-gradient(120deg,#4560c8,#a45fc4);border:2px solid #fff}
 canvas{box-shadow:0 0 0 4px #fff,0 14px 30px #27306b55}
 input[type=range]{accent-color:#e5399f}
 .logo,#home h1,footer b{font-family:'Unbounded',sans-serif;font-weight:500}#home h1{font-size:clamp(40px,11vw,84px)}
-</style></head><body><main><header><span class="logo">Queepix</span><span class="pill">● siap dipakai</span><button data-go="ig">Instagram</button><button data-go="tt">TikTok</button><button data-go="qris" class="on">Dukung</button><button data-go="snd">Sound: On</button><button data-go="tips">Tips & Privacy</button><button data-go="kontak">Kirim Masukan</button></header>
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body><main><header><span class="logo">Queepix</span><span class="pill">● siap dipakai</span><button data-go="ig">Instagram</button><button data-go="tt">TikTok</button><button data-go="qris" class="on">Dukung</button><button data-go="snd">Sound: On</button><button data-go="tips">Tips & Privacy</button><button data-go="kontak">Kirim Masukan</button></header>
 <div class="banner"><button data-go="notice">Pemberitahuan penting</button><button data-go="x" aria-label="Tutup">✕</button></div>
 <div id="home"><p class="sub">Custom photobooth strips</p><h1>Queepix</h1>
 <div class="booth"><svg viewBox="0 0 360 310" fill="none" stroke="#fff3dc" stroke-width="2.5"><rect x="110" y="6" width="120" height="36" rx="18"/><text x="170" y="29">P H O T O S</text><path d="M145 42v14M195 42v14"/><rect x="30" y="56" width="300" height="240" rx="22"/><path d="M200 56v240M280 56v240M200 70h80M8 298h344"/><rect x="46" y="76" width="134" height="76"/><g id="mini" stroke="none"></g><text x="112" y="176">↑ featured strips</text><rect x="70" y="200" width="24" height="46"/><path d="M82 208v18M75 236h14"/><text x="82" y="262">25¢</text><path d="M205 70v160q9 12 18 0t18 0t18 0t18 0V70M223 70v160M241 70v160M259 70v160"/><ellipse cx="240" cy="252" rx="24" ry="7"/><path d="M240 259v26M222 286h36M292 80h26v100h-26zM298 105l14-16M298 150l14-16"/><path d="M202 292h76" stroke-width="8" stroke-dasharray="8"/></svg><button data-go="studio">Enter →]</button></div>
 <p class="center"><button data-go="tutorial">Cara Pakai · lihat tutorial</button></p>
 <div class="cards"><div class="box"><h3>Solo / bareng di tempat</h3><p>Satu perangkat: pakai kamera atau upload foto dari galeri.</p><div class="row"><button data-go="cam" class="main">Use camera</button><button data-go="up">Upload photos</button></div></div>
-<div class="box"><h3>LDR mode</h3><p>Online · 2–4 orang. Foto bareng pasangan atau teman dari jauh.</p><div class="row"><button data-go="pax" class="on">2 orang</button><button data-go="pax">3 orang</button><button data-go="pax">4 orang</button></div><div class="row"><button data-go="ldr">Create room (segera)</button></div></div>
+<div class="box"><h3>LDR mode</h3><p>Online · 2–4 orang. Foto bareng pasangan atau teman dari jauh.</p><div class="row"><button data-go="pax" class="on">2 orang</button><button data-go="pax">3 orang</button><button data-go="pax">4 orang</button></div><div class="row"><button data-go="ldr">Buat / gabung room</button></div></div>
 <div class="box"><h3>Flipbook</h3><p>Bergerak 5 detik di depan kamera, jadi buku kecil yang halamannya dibalik. Unduh sebagai GIF.</p><div class="row"><button data-go="book">Buat flipbook</button></div></div></div>
 <div class="box"><h3>Top 5 pendukung bulan ini</h3><p>Papan pendukung · Desember 2026</p><ol id="rank"></ol><div class="row"><button data-go="qris" class="main">Dukung Queepix (QRIS)</button></div></div></div>
 <div id="studio" hidden><div class="row"><button data-go="home">← Beranda</button></div>
@@ -101,8 +101,8 @@ input[type=range]{accent-color:#e5399f}
  <canvas id="c" aria-label="Pratinjau strip, ketuk foto untuk memilih"></canvas>
  <div class="box"><div class="row" id="tabs"></div><div id="panel"></div></div>
 </section>
-</div></div><div class="box" id="faq"><h3>FAQ</h3><details><summary>Apakah Queepix gratis?</summary><p>Ya, semua fitur yang aktif gratis, tanpa akun.</p></details><details><summary>Fotoku disimpan di mana?</summary><p>Diproses di perangkatmu dan tidak diunggah. Muat ulang halaman, foto hilang.</p></details><details><summary>Kenapa kamera tidak menyala?</summary><p>Buka di Chrome atau Safari lalu izinkan kamera. Aplikasi Claude tidak mendukung kamera.</p></details><details><summary>Bisa pakai foto dari galeri?</summary><p>Bisa. Tekan Upload photos, boleh pilih beberapa sekaligus.</p></details><details><summary>Bagaimana mengganti satu foto?</summary><p>Ketuk nomor frame atau fotonya, lalu pilih Jepret 1 atau Ganti file.</p></details><details><summary>Filter dan template bisa diganti setelah foto?</summary><p>Bisa, kapan saja sebelum diunduh.</p></details><details><summary>Format unduhan apa saja?</summary><p>Strip PNG, GIF, dan video 5 detik (MP4 atau WebM). Flipbook berupa GIF.</p></details><details><summary>Hasil tidak tersimpan, bagaimana?</summary><p>Izinkan unduhan, atau buka Preview lalu tahan gambarnya.</p></details><details><summary>Bisa dicetak?</summary><p>Bisa. Lebar PNG 600 px, cukup tajam untuk cetak selebar 2 inci.</p></details><details><summary>Apakah mode LDR sudah bisa?</summary><p>Belum, karena butuh server.</p></details><details><summary>Kebijakan refund</summary><p>Tidak ada pembayaran di situs ini, jadi tidak ada yang perlu direfund.</p></details></div>
-<footer><div><b>Queepix</b><p>Photobooth online gratis di browser.</p><p>Foto diproses di perangkatmu.</p><button data-go="ig">Instagram</button><button data-go="tt">TikTok</button><button data-go="kontak">Email</button></div><div><b>Mulai</b><button data-go="studio">Photobooth</button><button data-go="ldr">Foto LDR</button><button data-go="tutorial">Panduan</button></div><div><b>Bantuan</b><button data-go="faq">FAQ</button><button data-go="kontak">Kontak</button><button data-go="faq">Kebijakan Refund</button><button data-go="sk">Syarat & Ketentuan</button></div><div><b>Queepix</b><button data-go="about">Tentang kami</button><button data-go="qris">Dukung (QRIS)</button></div><p>© 2026 Queepix</p></footer></main>
+</div></div><div class="box" id="faq"><h3>FAQ</h3><details><summary>Apakah Queepix gratis?</summary><p>Ya, semua fitur yang aktif gratis, tanpa akun.</p></details><details><summary>Fotoku disimpan di mana?</summary><p>Diproses di perangkatmu dan tidak diunggah. Muat ulang halaman, foto hilang.</p></details><details><summary>Kenapa kamera tidak menyala?</summary><p>Buka di Chrome atau Safari lalu izinkan kamera. Aplikasi Claude tidak mendukung kamera.</p></details><details><summary>Bisa pakai foto dari galeri?</summary><p>Bisa. Tekan Upload photos, boleh pilih beberapa sekaligus.</p></details><details><summary>Bagaimana mengganti satu foto?</summary><p>Ketuk nomor frame atau fotonya, lalu pilih Jepret 1 atau Ganti file.</p></details><details><summary>Filter dan template bisa diganti setelah foto?</summary><p>Bisa, kapan saja sebelum diunduh.</p></details><details><summary>Format unduhan apa saja?</summary><p>Strip PNG, GIF, dan video 5 detik (MP4 atau WebM). Flipbook berupa GIF.</p></details><details><summary>Hasil tidak tersimpan, bagaimana?</summary><p>Izinkan unduhan, atau buka Preview lalu tahan gambarnya.</p></details><details><summary>Bisa dicetak?</summary><p>Bisa. Lebar PNG 600 px, cukup tajam untuk cetak selebar 2 inci.</p></details><details><summary>Apakah mode LDR sudah bisa?</summary><p>Sudah. Buat room, bagikan kodenya, lalu pembuat room menekan Mulai. Foto LDR diunggah ke server supaya bisa digabung.</p></details><details><summary>Kebijakan refund</summary><p>Tidak ada pembayaran di situs ini, jadi tidak ada yang perlu direfund.</p></details></div>
+<footer><div><b>Queepix</b><p>Photobooth online gratis di browser.</p><p>Foto diproses di perangkatmu, kecuali mode LDR.</p><button data-go="ig">Instagram</button><button data-go="tt">TikTok</button><button data-go="kontak">Email</button></div><div><b>Mulai</b><button data-go="studio">Photobooth</button><button data-go="ldr">Foto LDR</button><button data-go="tutorial">Panduan</button></div><div><b>Bantuan</b><button data-go="faq">FAQ</button><button data-go="kontak">Kontak</button><button data-go="faq">Kebijakan Refund</button><button data-go="sk">Syarat & Ketentuan</button></div><div><b>Queepix</b><button data-go="about">Tentang kami</button><button data-go="qris">Dukung (QRIS)</button></div><p>© 2026 Queepix</p></footer></main>
 <dialog id="dlg"><div id="dc"></div><div class="row"><button data-go="close">Tutup</button></div></dialog>
 <div id="full" hidden><button id="close">Tutup</button><img id="img" alt="Hasil strip"></div>
 <script>
@@ -298,14 +298,13 @@ const INFO={tips:h('Tips & Privacy','Cari cahaya dari depan, sandarkan HP, pakai
 tutorial:h('Cara pakai','1. Tekan Enter atau Use camera.<br>2. Jepret strip, atau upload dari galeri.<br>3. Pilih template, look, dan latar.<br>4. Simpan sebagai PNG, GIF, atau video.'),
 notice:h('Pemberitahuan penting','Kamera hanya jalan di browser seperti Chrome, tidak di dalam aplikasi Claude.'),
 kontak:h('Kirim masukan','Belum ada server pesan. Tulis, salin, lalu kirim ke pembuatnya.')+'<textarea id="fb" rows="4"></textarea><button data-go="copy">Salin pesan</button>',
-ldr:h('LDR mode','Foto bareng jarak jauh butuh server untuk menghubungkan perangkat. Fitur ini belum aktif.'),
 sk:h('Syarat & Ketentuan','Gratis untuk pemakaian pribadi. Unggah hanya foto yang berhak kamu pakai, dan minta izin orang yang difoto.'),
 about:h('Tentang kami','Queepix adalah photobooth bergaya scrapbook yang jalan di browser.'),
 qris:h('Dukung (QRIS)','QRIS belum dipasang. Tambahkan gambar QRIS milikmu di kode.')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-i],#demo');if(!b||busy)return;const g=b.dataset.go;
 if(b.dataset.i){sel=+b.dataset.i;return draw()}if(b.id=='demo')return demo();if(INFO[g])return show(INFO[g]);
 const soc=k=>LINK[k]?open(LINK[k]):show(h('Belum diisi','Tambahkan link di bagian LINK pada kode.'));
-({studio:()=>go(1),home:()=>go(0),cam:()=>{go(1);start()},up:()=>{go(1);$('#file').click()},book,close:()=>$('#dlg').close(),faq:()=>{$('#dlg').close();$('#faq').scrollIntoView()},file:()=>$('#file').click(),done:()=>{sel=(sel+1)%shots.length;draw()},
+({ldr:ldrMenu,studio:()=>go(1),home:()=>go(0),cam:()=>{go(1);start()},up:()=>{go(1);$('#file').click()},book,close:()=>$('#dlg').close(),faq:()=>{$('#dlg').close();$('#faq').scrollIntoView()},file:()=>$('#file').click(),done:()=>{sel=(sel+1)%shots.length;draw()},
 snd:()=>{snd^=1;b.textContent='Sound: '+(snd?'On':'Off')},x:()=>b.parentNode.hidden=true,ig:()=>soc('ig'),tt:()=>soc('tt'),
 pax:()=>[...b.parentNode.children].forEach(k=>k.classList.toggle('on',k==b)),
 bookgif:()=>save(gif(pages.map(px),320,240,25),'flipbook.gif'),
@@ -380,6 +379,61 @@ c.onpointerup=c.onpointercancel=()=>{if(drag){drag=0;commit()}};
 window.onAset=()=>{$('#idols').innerHTML=IDOL.foto.map((u,i)=>`<button data-idol="${i}" style="border-radius:14px;padding:4px"><img src="${u}" alt="Idol pose ${i+1}" style="display:block;width:76px;height:64px;object-fit:cover;object-position:right top"></button>`).join('')+'<button data-idol="">Tanpa idol</button>';
 $('#sets').innerHTML=IDOL.set.map((g,i)=>`<button data-set="${i}">${g.nama}</button>`).join('');ui();refresh()};
 onAset();
+/* LDR mode */
+const SB_URL='https://jkpnlactymodobhmxvhm.supabase.co',SB_KEY='sb_publishable_Jma-H0VElic6BC7Te-iang_bVcHQnQa';
+let sb,room;
+const rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');
+function ldrMenu(){
+ if(window.claude)return show('<h3>LDR mode</h3><p>Gak bisa jalan di artefak. Buka versi GitHub Pages atau Vercel.</p>');
+ if(!window.supabase)return show('<h3>LDR mode</h3><p>Gagal memuat Supabase. Cek internet lalu muat ulang.</p>');
+ const pax=+($('[data-go=pax].on')?.textContent[0]||2);
+ show(`<h3>LDR mode</h3><div class="row"><button id="lbuat" class="main">Buat room (${pax} orang)</button></div><div class="row"><input id="lkode" maxlength="6" placeholder="Kode room"><button id="lgabung">Gabung</button></div>`);
+ $('#lbuat').onclick=()=>masuk(rand(6),pax);
+ $('#lgabung').onclick=()=>{const k=$('#lkode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(k.length==6)masuk(k,0)};
+}
+async function masuk(code,pax){
+ sb||=supabase.createClient(SB_URL,SB_KEY);
+ if(room)await sb.removeChannel(room.ch);
+ const me=rand(8),ch=sb.channel('ldr-'+code,{config:{presence:{key:me},broadcast:{self:true}}}),R=room={ch,code,me,k:-1,mine:[]};
+ show(`<h3>Room ${code}</h3><p id="lst">Menghubungkan…</p><div class="row"><button id="lmulai" class="main" hidden>Mulai foto</button></div>`);
+ ch.on('presence',{event:'sync'},()=>{
+  const all=Object.entries(ch.presenceState()).map(([id,v])=>({id,...v[0]})).sort((a,b)=>a.at-b.at),host=all.find(m=>m.pax),el=$('#lst'),b=$('#lmulai');
+  if(!el||!b)return;
+  if(!host){el.textContent='Menunggu pembuat room. Cek lagi kodenya.';b.hidden=true;return}
+  el.textContent=`${Math.min(all.length,host.pax)}/${host.pax} orang masuk. Bagikan kode ${code}.`;
+  b.hidden=!(host.id==me&&all.length>=host.pax);
+  b.onclick=()=>{b.hidden=true;ch.send({type:'broadcast',event:'mulai',payload:{ids:all.slice(0,host.pax).map(m=>m.id),set:rand(8)}})};
+ })
+ .on('broadcast',{event:'mulai'},({payload})=>jepret(R,payload))
+ .on('broadcast',{event:'foto'},({payload})=>terima(R,payload))
+ .subscribe(async st=>{
+  if(st=='SUBSCRIBED'){await ch.track({at:Date.now(),pax});go(1);start()}
+  else if(st=='CHANNEL_ERROR'||st=='TIMED_OUT'){const el=$('#lst');if(el)el.textContent='Gagal tersambung ke Supabase.'}
+ });
+}
+async function jepret(R,{ids,set}){
+ const k=ids.indexOf(R.me),pax=ids.length,n=pax==3?3:4;
+ $('#dlg').close();
+ if(k<0)return say('Room sudah penuh.');
+ if(busy)return;
+ shots=Array(n).fill(null);if(n!=4)S.img=null;step=0;sel=0;R.set=set;R.k=k;R.pax=pax;
+ R.mine=[...Array(n).keys()].filter(i=>i%pax==k);
+ refresh();go(1);
+ await snap(R.mine);
+ for(const i of R.mine){
+  if(!shots[i])return say('Foto belum terambil. Cek izin kamera, lalu minta pembuat room mulai lagi.');
+  const blob=await new Promise(r=>shots[i].toBlob(r,'image/jpeg',.85)),path=`${R.code}/${set}-${i}-${rand(10)}.jpg`;
+  const{error}=await sb.storage.from('ldr').upload(path,blob,{contentType:'image/jpeg'});
+  if(error)return say('Upload gagal: '+error.message);
+  R.ch.send({type:'broadcast',event:'foto',payload:{set,slot:i,path}});
+ }
+}
+function terima(R,{set,slot,path}){
+ if(set!=R.set||R.mine.includes(slot)||!(slot>=0&&slot<shots.length))return;
+ const m=new Image;m.crossOrigin='anonymous';
+ m.onload=()=>{if(R.set!=set)return;shots[slot]=crop(m,m.width,m.height,0);draw()};
+ m.src=sb.storage.from('ldr').getPublicUrl(path).data.publicUrl;
+}
 list('fonts').forEach(f=>font(f.name,`url("${f.src}")`));ui();draw();
 })();
 </script>
