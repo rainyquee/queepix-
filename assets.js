@@ -1,11 +1,11 @@
-// Daftar file gambar. Taruh file di folder assets/, lalu tulis namanya di sini.
+// Daftar file gambar. Taruh file sejajar dengan index.html, lalu tulis namanya di sini.
 (()=>{
-const f=(...n)=>n.map(x=>'assets/'+x);
+const f=(...n)=>n.map(x=>''+x);
 const A=window.ASET||(window.ASET={});
 const add=(k,v)=>A[k]=[...v,...(A[k]||[])];
 add('stickers',f('ceri.png','kancing.png','klip.png','stroberi.png'));
 // Demo pose: satu set = satu karakter. Kalau fotonya kurang dari 4, diulang dalam set itu.
-const P=(jenis,...no)=>no.map(n=>`assets/pose-${jenis}-${n}.jpg`);
+const P=(jenis,...no)=>no.map(n=>`pose-${jenis}-${n}.jpg`);
 window.POSE_SET=[
 {nama:'Couple studio gelap',foto:P('couple',1,2,3,8)},
 {nama:'We Bare Bears',foto:P('trio',1,2,3,4)},
@@ -32,7 +32,7 @@ window.TPL=[
 // Otomatis: cari nama-1 sampai nama-50. Nomor yang belum ada filenya dilewati.
 const MAX=50;
 const cek=src=>new Promise(r=>{const m=new Image;m.onload=()=>r({src,m});m.onerror=()=>r(null);m.src=src});
-const cari=async(nama,ext)=>(await Promise.all(Array.from({length:MAX},(_,i)=>cek(`assets/${nama}-${i+1}.${ext}`)))).filter(Boolean);
+const cari=async(nama,ext)=>(await Promise.all(Array.from({length:MAX},(_,i)=>cek(`${nama}-${i+1}.${ext}`)))).filter(Boolean);
 // lubang foto di template dibaca dari bagian yang transparan
 function lubang(m){
  const c=document.createElement('canvas'),W=c.width=m.width,H=c.height=m.height,g=c.getContext('2d');g.drawImage(m,0,0);

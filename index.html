@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Queepix</title>
 <meta name="claude:search" content="Photobooth online bergaya scrapbook pink polkadot. Ambil atau unggah foto, pilih template strip, filter, dan latar, lalu simpan sebagai PNG atau video.">
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter+Tight:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Unbounded:wght@500&family=Inter+Tight:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#f287be;--hot:#e5367f;--paper:#fffdf8;--yellow:#ffc83d;--lilac:#a98be8;--tin:#96958d;--ink:#3a2036;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 *{box-sizing:border-box;margin:0}
@@ -73,6 +73,7 @@ button.main,.booth button{background:linear-gradient(#ff8fd6,#e5399f 70%);color:
 footer{background:linear-gradient(120deg,#4560c8,#a45fc4);border:2px solid #fff}
 canvas{box-shadow:0 0 0 4px #fff,0 14px 30px #27306b55}
 input[type=range]{accent-color:#e5399f}
+.logo,#home h1,footer b{font-family:'Unbounded',sans-serif;font-weight:500}#home h1{font-size:clamp(40px,11vw,84px)}
 </style></head><body><main><header><span class="logo">Queepix</span><span class="pill">● siap dipakai</span><button data-go="ig">Instagram</button><button data-go="tt">TikTok</button><button data-go="qris" class="on">Dukung</button><button data-go="snd">Sound: On</button><button data-go="tips">Tips & Privacy</button><button data-go="kontak">Kirim Masukan</button></header>
 <div class="banner"><button data-go="notice">Pemberitahuan penting</button><button data-go="x" aria-label="Tutup">✕</button></div>
 <div id="home"><p class="sub">Custom photobooth strips</p><h1>Queepix</h1>
@@ -113,7 +114,7 @@ const P={Biru:'#a9d4ff',Putih:'#fffdf8',Krem:'#f7ead0',Pink:'#ffd3e6',Lilac:'#de
 const O={t:['Kaleng','Struk','Perangko','Washi','Film','Love'],f:Object.keys(F),p:Object.keys(P),b:['Polos','Polkadot','Gingham','Bintang','Garis','Gradasi','Langit','Tirai']};
 const say=t=>$('#info').textContent=t,wait=ms=>new Promise(r=>setTimeout(r,ms));
 function shape(px,py,r,col,n=5,i=.45){x.beginPath();for(let k=0;k<n*2;k++){const a=k*Math.PI/n-1.57,d=k%2?r*i:r;x.lineTo(px+Math.cos(a)*d,py+Math.sin(a)*d)}x.fillStyle=col;x.fill();x.strokeStyle='#fff';x.lineWidth=4;x.stroke()}
-function text(t,y,size,font,col,out){x.font=size+'px '+font;x.textAlign='center';x.lineJoin='round';if(out){x.strokeStyle=out;x.lineWidth=12;x.strokeText(t,300,y)}x.fillStyle=col;x.fillText(t,300,y)}
+function text(t,y,size,font,col,out){x.font=(font.startsWith('500 ')?'500 ':'')+size+'px '+font.replace(/^500 /,'');x.textAlign='center';x.lineJoin='round';if(out){x.strokeStyle=out;x.lineWidth=12;x.strokeText(t,300,y)}x.fillStyle=col;x.fillText(t,300,y)}
 const IM={},load=u=>IM[u]||(IM[u]=Object.assign(new Image,{src:u,onload:()=>draw()}));
 function idolOn(i,rx,ry,rw,rh){
  const u=window.idolSlot?.[i];if(!u)return;
@@ -150,7 +151,7 @@ function draw(){
  }
  if(S.b=='Gingham'||S.b=='Garis'||S.b=='Tirai')for(let i=0;i<H;i+=48){x.fillRect(i,0,24,H);if(S.b=='Gingham')x.fillRect(0,i,600,24)}
  if(S.t=='Struk'){text('STRUK KENANGAN',75,44,"'Inter Tight',monospace",ink);text(new Date().toLocaleDateString('id-ID')+'   QTY '+n,125,24,"'Inter Tight',monospace",ink)}
- else text(S.j||'Queepix',115,72,S.jf||"'Bagel Fat One'",'#ff5fc0','#fff');
+ else text(S.j||'Queepix',115,72,S.jf||"500 'Unbounded'",'#ff5fc0','#fff');
  shots.forEach((s,i)=>{
   const y=170+i*414;
   if(S.t=='Perangko'){x.fillStyle='#fff';x.fillRect(26,y-14,548,418);x.fillStyle=P[S.p];for(let k=26;k<=574;k+=27.4)for(const yy of[y-14,y+404]){x.beginPath();x.arc(k,yy,8,0,7);x.fill()}}
@@ -214,7 +215,7 @@ function video(){
 }
 document.onclick=async e=>{
  const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset;
- if(d.set!=null){window.idolSlot=IDOL.set[d.set].no.map(n=>`assets/idol-${n}.png`);return draw()}
+ if(d.set!=null){window.idolSlot=IDOL.set[d.set].no.map(n=>`idol-${n}.png`);return draw()}
  if(d.idol!=null){
   if(!d.idol){window.idolSlot=null;return draw()}
   window.idolSlot=window.idolSlot||[];idolSlot[sel]=d.idol;const n=sel+1;say(`Pose dipasang di foto ${n}.`);sel=n%shots.length;return draw()}
@@ -256,7 +257,7 @@ $('#file').onchange=async e=>{
 c.onclick=e=>{if(busy)return;const r=c.getBoundingClientRect(),py=(e.clientY-r.top)*c.height/r.height;let i=Math.floor((py-170)/414);
 if(S.img!=null)i=TPL[S.img].win.findIndex(w=>py>=w[1]*c.width/load(TPL[S.img].src).width&&py<=(w[1]+w[3])*c.width/load(TPL[S.img].src).width);if(i>=0&&i<shots.length){sel=i;draw();say(`Foto ${i+1} dipilih. Pakai "Jepret 1" atau "Upload foto" untuk mengganti.`)}};
 refresh();
-Promise.all(["40px Bagel Fat One","700 40px Inter Tight","700 40px Inter Tight","500 12px Inter Tight"].map(f=>document.fonts.load(f))).then(draw).catch(()=>{});
+Promise.all(["40px Bagel Fat One","500 40px Unbounded","700 40px Inter Tight","700 40px Inter Tight","500 12px Inter Tight"].map(f=>document.fonts.load(f))).then(draw).catch(()=>{});
 
 let snd=1,ac,pages=[],pt,TH={};const LINK={ig:'',tt:''};
 function beep(f){if(!snd)return;ac||=new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.12)}
