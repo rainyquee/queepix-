@@ -46,7 +46,7 @@ input:not([type=file]),textarea{width:100%;font:inherit;padding:10px;border:2px 
 dialog{margin:auto;border:0;border-radius:22px;padding:18px;width:min(92vw,420px);background:var(--paper);color:var(--ink)}dialog img{width:100%}dialog::backdrop{background:#000a}dialog ol{padding-left:20px}
 #badge{position:absolute;top:8px;left:8px;background:#0009;padding:4px 8px;border-radius:8px;font-size:12px}
 h2,h3,.booth text{font-family:Inter Tight,serif;font-weight:700}.booth text{font-size:14px}.sub{font:700 19px Inter Tight,serif}
-#c{-webkit-box-reflect:below 4px linear-gradient(transparent 87%,rgba(0,0,0,.4));margin-bottom:90px}
+#c{margin-bottom:16px}
 </style><style>
 :root{--pink:#8cc2ff;--hot:#e5399f;--paper:#f6faffe8;--yellow:#fff;--lilac:#7d8cff;--tin:#b9d8ff;--ink:#27306b;color-scheme:light}
 html{background:#8cc2ff}
@@ -56,7 +56,6 @@ body{background:
  radial-gradient(70% 20% at 30% 84%,#ffd3f2 0,#fff0 70%),
  linear-gradient(165deg,#6faeff,#a8d2ff 42%,#c9c4ff 70%,#ffc2ea) fixed;font-family:'Inter Tight',system-ui,sans-serif}
 @media(prefers-color-scheme:dark){body{background-color:#8cc2ff}}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:8;background:repeating-linear-gradient(#ffffff17 0 1px,#0000 1px 3px)}
 h1{font-family:'Bagel Fat One',cursive;color:#ff86d3;-webkit-text-stroke:10px #fff;filter:drop-shadow(0 4px 0 #e5399f) drop-shadow(0 10px 14px #3b56c455);position:relative;width:max-content;max-width:100%;margin:14px auto 22px;padding:0 14px}
 h1::after{content:"";position:absolute;inset:18% -6% 8%;border:3px solid #ffffffd9;border-radius:50%;rotate:-9deg;border-top-color:#fff0;pointer-events:none;box-shadow:0 2px 8px #fff8}
 h2,h3,.booth text{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
@@ -75,9 +74,6 @@ footer{background:linear-gradient(120deg,#4560c8,#a45fc4);border:2px solid #fff}
 canvas{box-shadow:0 0 0 4px #fff,0 14px 30px #27306b55}
 input[type=range]{accent-color:#e5399f}
 .logo,#home h1,footer b{font-family:'Unbounded',sans-serif;font-weight:500}#home h1{font-size:clamp(40px,11vw,84px)}
-html::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;mix-blend-mode:screen;background:repeating-conic-gradient(from 100deg at 0 -5%,transparent 0 5deg,rgba(255,225,190,.08) 8deg,transparent 11deg 17deg),radial-gradient(circle at 0 0,rgba(255,230,200,.2),transparent 60%);animation:sinar 7s ease-in-out infinite alternate}
-@keyframes sinar{from{opacity:.55}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){html::after{animation:none}}
 h1,h2,h3,.logo,footer b{text-shadow:0 0 6px #fff,0 0 18px #ff6fcf}button{filter:drop-shadow(0 0 6px #ff7fcf99)}#c{filter:drop-shadow(0 0 16px #ff8fdc)}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body><main><header><span class="logo">Queepix</span><span class="pill">● siap dipakai</span><button data-go="ig">Instagram</button><button data-go="tt">TikTok</button><button data-go="qris" class="on">Dukung</button><button data-go="snd">Sound: On</button><button data-go="tips">Tips & Privacy</button><button data-go="kontak">Kirim Masukan</button></header>
 <div class="banner"><button data-go="notice">Pemberitahuan penting</button><button data-go="x" aria-label="Tutup">✕</button></div>
@@ -106,14 +102,16 @@ h1,h2,h3,.logo,footer b{text-shadow:0 0 6px #fff,0 0 18px #ff6fcf}button{filter:
  <canvas id="c" aria-label="Pratinjau strip, ketuk foto untuk memilih"></canvas>
  <div class="box"><div class="row" id="tabs"></div><div id="panel"></div></div>
 </section>
-</div></div><div class="box" id="faq"><h3>FAQ</h3><details><summary>Apakah Queepix gratis?</summary><p>Ya, semua fitur yang aktif gratis, tanpa akun.</p></details><details><summary>Fotoku disimpan di mana?</summary><p>Diproses di perangkatmu dan tidak diunggah. Muat ulang halaman, foto hilang.</p></details><details><summary>Kenapa kamera tidak menyala?</summary><p>Buka di Chrome atau Safari lalu izinkan kamera. Aplikasi Claude tidak mendukung kamera.</p></details><details><summary>Bisa pakai foto dari galeri?</summary><p>Bisa. Tekan Upload photos, boleh pilih beberapa sekaligus.</p></details><details><summary>Bagaimana mengganti satu foto?</summary><p>Ketuk nomor frame atau fotonya, lalu pilih Jepret 1 atau Ganti file.</p></details><details><summary>Filter dan template bisa diganti setelah foto?</summary><p>Bisa, kapan saja sebelum diunduh.</p></details><details><summary>Format unduhan apa saja?</summary><p>Strip PNG, GIF, dan video 5 detik (MP4 atau WebM). Flipbook berupa GIF.</p></details><details><summary>Hasil tidak tersimpan, bagaimana?</summary><p>Izinkan unduhan, atau buka Preview lalu tahan gambarnya.</p></details><details><summary>Bisa dicetak?</summary><p>Bisa. Lebar PNG 600 px, cukup tajam untuk cetak selebar 2 inci.</p></details><details><summary>Apakah mode LDR sudah bisa?</summary><p>Sudah. Buat room, bagikan kodenya, lalu pembuat room menekan Mulai. Foto LDR diunggah ke server supaya bisa digabung.</p></details><details><summary>Kebijakan refund</summary><p>Tidak ada pembayaran di situs ini, jadi tidak ada yang perlu direfund.</p></details></div>
+</div></div><div class="box" id="faq"><h3>FAQ</h3><details><summary>Apakah Queepix gratis?</summary><p>Ya, semua fitur yang aktif gratis, tanpa akun.</p></details><details><summary>Fotoku disimpan di mana?</summary><p>Diproses di perangkatmu dan tidak diunggah. Muat ulang halaman, foto hilang.</p></details><details><summary>Kenapa kamera tidak menyala?</summary><p>Buka di Chrome atau Safari lalu izinkan kamera. Aplikasi Claude tidak mendukung kamera.</p></details><details><summary>Bisa pakai foto dari galeri?</summary><p>Bisa. Tekan Upload photos, boleh pilih beberapa sekaligus.</p></details><details><summary>Bagaimana mengganti satu foto?</summary><p>Ketuk nomor frame atau fotonya, lalu pilih Jepret 1 atau Ganti file.</p></details><details><summary>Filter dan template bisa diganti setelah foto?</summary><p>Bisa, kapan saja sebelum diunduh.</p></details><details><summary>Format unduhan apa saja?</summary><p>Strip PNG, GIF, dan video 5 detik (MP4 atau WebM). Flipbook berupa GIF.</p></details><details><summary>Hasil tidak tersimpan, bagaimana?</summary><p>Izinkan unduhan, atau buka Preview lalu tahan gambarnya.</p></details><details><summary>Bisa dicetak?</summary><p>Bisa. Lebar PNG 600 px, cukup tajam untuk cetak selebar 2 inci.</p></details><details><summary>Apakah mode LDR sudah bisa?</summary><p>Sudah. Buat room, bagikan kodenya, lalu pembuat room menekan Mulai. Foto LDR dikirim lewat server ke temanmu supaya bisa digabung, tidak disimpan.</p></details><details><summary>Kebijakan refund</summary><p>Tidak ada pembayaran di situs ini, jadi tidak ada yang perlu direfund.</p></details></div>
 <footer><div><b>Queepix</b><p>Photobooth online gratis di browser.</p><p>Foto diproses di perangkatmu, kecuali mode LDR.</p><button data-go="ig">Instagram</button><button data-go="tt">TikTok</button><button data-go="kontak">Email</button></div><div><b>Mulai</b><button data-go="studio">Photobooth</button><button data-go="ldr">Foto LDR</button><button data-go="tutorial">Panduan</button></div><div><b>Bantuan</b><button data-go="faq">FAQ</button><button data-go="kontak">Kontak</button><button data-go="faq">Kebijakan Refund</button><button data-go="sk">Syarat & Ketentuan</button></div><div><b>Queepix</b><button data-go="about">Tentang kami</button><button data-go="qris">Dukung (QRIS)</button></div><p>© 2026 Queepix</p></footer></main>
 <dialog id="dlg"><div id="dc"></div><div class="row"><button data-go="close">Tutup</button></div></dialog>
 <div id="full" hidden><button id="close">Tutup</button><img id="img" alt="Hasil strip"></div>
 <script>
 const $=s=>document.querySelector(s),v=$('#v'),c=$('#c'),x=c.getContext('2d');
+/* HD: kode tetap memakai koordinat lebar 600, piksel asli 2x */
+{const P=HTMLCanvasElement.prototype;for(const k of['width','height']){const d=Object.getOwnPropertyDescriptor(P,k);Object.defineProperty(c,k,{get:()=>d.get.call(c)/2,set:n=>{d.set.call(c,n*2);x.setTransform(2,0,0,2,0,0)}})}c.width=600;c.height=1936;x.imageSmoothingQuality='high'}
 let shots=[null,null,null,null],sel=0,timer=3,face='user',mir=1,flash=1,busy=0,step=0,stream,anim=4;
-const S={t:'Kaleng',f:'Y2K Sky',p:'Biru',b:'Bintang'};
+const S={t:'Kaleng',f:'Natural',p:'Biru',b:'Bintang'};
 const F={Natural:'none','Y2K Sky':'brightness(1.08) contrast(.93) saturate(1.18) hue-rotate(-8deg)',Vintage:'sepia(.35) contrast(.9) saturate(1.2)','B&W':'grayscale(1)',Hangat:'sepia(.2) saturate(1.4)',Flash:'brightness(1.18) contrast(1.12)',Sepia:'sepia(1)',Matte:'contrast(.82) brightness(1.08)'};
 const P={Biru:'#a9d4ff',Putih:'#fffdf8',Krem:'#f7ead0',Pink:'#ffd3e6',Lilac:'#ded1ff',Hitam:'#2b2230'};
 const O={t:['Kaleng','Struk','Perangko','Washi','Film','Love'],f:Object.keys(F),p:Object.keys(P),b:['Polos','Polkadot','Gingham','Bintang','Garis','Gradasi','Langit','Tirai']};
@@ -141,39 +139,7 @@ function drawTpl(t){
  if(m.width)x.drawImage(m,0,0,600,H);
  if(sel>=0&&!busy&&anim==shots.length&&t.win[sel]){x.strokeStyle='#ff7fcf';x.lineWidth=8;x.strokeRect(...t.win[sel].map(n=>n*k))}
 }
-/* tekstur PBR: height map -> normal -> cahaya */
-const PBR={};
-function pbr(H){
- const kain=/Gingham|Garis/.test(S.b),satin=S.b=='Tirai',key=(kain?'k':satin?'s':'p')+H;
- if(PBR[key])return PBR[key];
- const W=600,h=new Float32Array(W*H),rnd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
- const noise=(u,v)=>{const i=Math.floor(u),j=Math.floor(v),f=u-i,g=v-j,a=f*f*(3-2*f),b=g*g*(3-2*g);return(rnd(i,j)*(1-a)+rnd(i+1,j)*a)*(1-b)+(rnd(i,j+1)*(1-a)+rnd(i+1,j+1)*a)*b};
- for(let y=0,k=0;y<H;y++)for(let u=0;u<W;u++,k++)h[k]=satin?Math.sin(u/19+Math.sin(y/170)*1.5)*7+noise(u/2,y/14)*.5
-  :kain?((u>>2)+(y>>2)&1?Math.sin(u*.79)**2:Math.sin(y*.79)**2)*1.1+noise(u/2,y/2)*.7
-  :noise(u/3,y/3)*1.2+noise(u/11,y/11)*1.6+noise(u/90,y/90)*5;
- const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d'),d=g.createImageData(W,H);
- const L=[-.45,-.55,.7],Z=[L[0],L[1],L[2]+1],z=Math.hypot(...Z),shin=satin?18:40,spec=satin?90:25;
- for(let y=0,k=0;y<H;y++)for(let u=0;u<W;u++,k++){
-  const nx=h[k]-h[u<W-1?k+1:k],ny=h[k]-h[y<H-1?k+W:k],l=Math.hypot(nx,ny,1);
-  const dif=(nx*L[0]+ny*L[1]+L[2])/l,sp=Math.pow(Math.max(0,(nx*Z[0]+ny*Z[1]+Z[2])/(l*z)),shin);
-  const v=128+(dif-.7)*190+sp*spec;d.data[k*4]=d.data[k*4+1]=d.data[k*4+2]=v;d.data[k*4+3]=255}
- g.putImageData(d,0,0);return PBR[key]=o;
-}
-/* bloom: salinan kecil, ambil bagian terang, tumpuk mode screen */
-const bk=document.createElement('canvas');
-function draw(){
- gambar();
- bk.width=c.width>>3;bk.height=c.height>>3;const g=bk.getContext('2d');
- g.drawImage(c,0,0,bk.width,bk.height);g.globalCompositeOperation='multiply';g.drawImage(bk,0,0);g.drawImage(bk,0,0);
- x.save();x.globalCompositeOperation='screen';x.globalAlpha=.2;x.imageSmoothingQuality='high';x.drawImage(bk,0,0,c.width,c.height);x.restore();
-}
-/* volumetric light: berkas cahaya dari pojok kiri atas */
-function sinar(){
- x.save();x.globalCompositeOperation='screen';
- const g=x.createRadialGradient(0,0,0,0,0,c.height);g.addColorStop(0,'rgba(255,236,200,.34)');g.addColorStop(.5,'rgba(255,200,235,.14)');g.addColorStop(1,'rgba(255,200,235,0)');x.fillStyle=g;
- for(const[a,w]of[[.35,.07],[.62,.12],[.95,.06],[1.18,.09]]){x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a)*c.height*1.5,Math.sin(a)*c.height*1.5);x.lineTo(Math.cos(a+w)*c.height*1.5,Math.sin(a+w)*c.height*1.5);x.fill()}
- x.restore();
-}
+function draw(){gambar()}
 function gambar(){
  if(S.img!=null)return drawTpl(TPL[S.img]);
  const n=shots.length,H=280+n*414,dark=S.p=='Hitam',ink=dark?'#fff':'#27306b';
@@ -188,7 +154,6 @@ function gambar(){
   if(S.b=='Bintang')shape(i,y,10,x.fillStyle)
  }
  if(S.b=='Gingham'||S.b=='Garis'||S.b=='Tirai')for(let i=0;i<H;i+=48){x.fillRect(i,0,24,H);if(S.b=='Gingham')x.fillRect(0,i,600,24)}
- x.globalCompositeOperation='overlay';x.drawImage(pbr(H),0,0);x.globalCompositeOperation='source-over';sinar();
  if(S.t=='Struk'){text('STRUK KENANGAN',75,44,"'Inter Tight',monospace",ink);text(new Date().toLocaleDateString('id-ID')+'   QTY '+n,125,24,"'Inter Tight',monospace",ink)}
  else text(S.j||'Queepix',115,72,S.jf||"500 'Unbounded'",'#ff5fc0','#fff');
  shots.forEach((s,i)=>{
@@ -399,20 +364,20 @@ async function jepret(R,{ids,set,n}){
  await snap([...Array(n).keys()]);
 }
 async function kirim(R,set,i,f){
- const blob=await new Promise(r=>f.toBlob(r,'image/jpeg',.85)),path=`${R.code}/${set}-${i}-${rand(10)}.jpg`;
- const{error}=await sb.storage.from('ldr').upload(path,blob,{contentType:'image/jpeg'});
- if(error)return say('Upload gagal: '+error.message);
- R.ch.send({type:'broadcast',event:'foto',payload:{set,slot:i,k:R.k,path}});
+ const o=mk(Math.round(f.width*.75),Math.round(f.height*.75));o.getContext('2d').drawImage(f,0,0,o.width,o.height);
+ const data=o.toDataURL('image/jpeg',.8),pesan={type:'broadcast',event:'foto',payload:{set,slot:i,k:R.k,data}};
+ for(let n=0;n<3;n++){if(await R.ch.send(pesan)=='ok')return;await wait(1000)}
+ say(`Foto ${i+1} gagal terkirim ke teman.`);
 }
 function gabung(R,i){
  const o=mk(1040,693),g=o.getContext('2d'),w=1040/R.pax;g.fillStyle='#d9d5d0';g.fillRect(0,0,1040,693);
  R.parts[i].forEach((m,k)=>g.drawImage(m,k*w,0,w,693));return o;
 }
-function terima(R,{set,slot,k,path}){
- if(set!=R.set||k==R.k||!(k>=0&&k<R.pax)||!R.parts[slot])return;
- const m=new Image;m.crossOrigin='anonymous';
+function terima(R,{set,slot,k,data}){
+ if(set!=R.set||k==R.k||!(k>=0&&k<R.pax)||!R.parts[slot]||!String(data).startsWith('data:image/jpeg'))return;
+ const m=new Image;
  m.onload=()=>{if(R.set!=set||room!=R)return;R.parts[slot][k]=m;shots[slot]=gabung(R,slot);draw()};
- m.src=sb.storage.from('ldr').getPublicUrl(path).data.publicUrl;
+ m.src=data;
 }
 /* kamera live antar perangkat (WebRTC, sinyal lewat Supabase) */
 const sinyal=(R,d)=>R.ch.send({type:'broadcast',event:'rtc',payload:{from:R.me,...d}});
