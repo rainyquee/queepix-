@@ -264,7 +264,7 @@ $('#file').onchange=async e=>{
  let i=sel;
  for(const f of e.target.files){
   if(i>=shots.length)break;
-  try{const m=await createImageBitmap(f);shots[i++]=crop(m,m.width,m.height)}catch(_){say('File itu bukan gambar yang bisa dibaca.')}
+  try{const m=await createImageBitmap(f);shots[i]=window.ldrPasang?ldrPasang(i,crop(m,m.width,m.height,0,ldrLebar,693)):crop(m,m.width,m.height);i++}catch(_){say('File itu bukan gambar yang bisa dibaca.')}
  }
  sel=Math.min(i,shots.length-1);e.target.value='';draw()
 };
@@ -346,6 +346,7 @@ async function masuk(code,pax){
   b.onclick=()=>{b.hidden=true;ch.send({type:'broadcast',event:'mulai',payload:{ids:all.slice(0,host.pax).map(m=>m.id),set:rand(8),n:shots.length}})};
  })
  .on('broadcast',{event:'rtc'},({payload})=>rtc(R,payload).catch(e=>console.warn(e)))
+ .on('broadcast',{event:'aksi'},({payload})=>aksi(R,payload))
  .on('broadcast',{event:'mulai'},({payload})=>jepret(R,payload))
  .on('broadcast',{event:'foto'},({payload})=>terima(R,payload))
  .subscribe(async st=>{
@@ -353,15 +354,16 @@ async function masuk(code,pax){
   else if(st=='CHANNEL_ERROR'||st=='TIMED_OUT'){const el=$('#lst');if(el)el.textContent='Gagal tersambung ke Supabase.'}
  });
 }
-async function jepret(R,{ids,set,n}){
+async function jepret(R,{ids,set,n,list}){
  const k=ids.indexOf(R.me);
  $('#dlg').close();
  if(k<0)return say('Room sudah penuh.');
  if(busy)return;
- shots=Array(n).fill(null);S.img=null;step=0;sel=0;Object.assign(R,{set,k,pax:ids.length,parts:[...Array(n)].map(()=>[])});
+ if(R.set!=set||shots.length!=n){shots=Array(n).fill(null);sel=0;R.parts=[...Array(n)].map(()=>[])}
+ step=0;anim=n;Object.assign(R,{set,k,pax:ids.length});
  window.ldrOn=1;window.ldrLebar=Math.round(1040/ids.length);window.ldrPasang=(i,f)=>{kirim(R,set,i,f);R.parts[i][k]=f;return gabung(R,i)};
  refresh();go(1);
- await snap([...Array(n).keys()]);
+ await snap((list||[...Array(n).keys()]).filter(i=>i>=0&&i<n));
 }
 async function kirim(R,set,i,f){
  const o=mk(Math.round(f.width*.75),Math.round(f.height*.75));o.getContext('2d').drawImage(f,0,0,o.width,o.height);
@@ -379,6 +381,33 @@ function terima(R,{set,slot,k,data}){
  m.onload=()=>{if(R.set!=set||room!=R)return;R.parts[slot][k]=m;shots[slot]=gabung(R,slot);draw()};
  m.src=data;
 }
+/* tombol bersama: aksi satu orang berlaku di semua HP dalam room */
+const bareng=()=>room&&room.ids&&room.ids.length>1&&room.ids.includes(room.me);
+const kabari=(event,d)=>room.ch.send({type:'broadcast',event,payload:{from:room.me,...d}});
+function aksi(R,d){
+ if(room!=R||busy)return;
+ if(d.t=='demo'){demoAt=d.at;return demo()}
+ if(d.from==R.me)return;
+ if(d.t=='hapus'){shots.fill(null);R.set=null;sel=0;draw()}
+ if(d.t=='lihat'&&shots.some(Boolean))see();
+ if(d.t=='gaya'&&d.n>=2&&d.n<=4){
+  Object.assign(S,d.S);
+  if(d.n!=shots.length){shots=Array.from({length:d.n},(_,i)=>shots[i]||null);R.set=null;sel=0;anim=d.n}
+  refresh();
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!bareng())return;const d=b.dataset;
+ if(['all','one','demo','clear'].includes(b.id)){
+  e.stopPropagation();if(busy)return;
+  if(b.id=='demo')return kabari('aksi',{t:'demo',at:demoAt});
+  if(b.id=='clear'){shots.fill(null);room.set=null;sel=0;draw();return kabari('aksi',{t:'hapus'})}
+  const satu=b.id=='one';
+  return kabari('mulai',{ids:room.ids,n:shots.length,set:satu&&room.set?room.set:rand(8),list:satu?[sel]:null});
+ }
+ if(d.k||d.n||d.tpl!=null)setTimeout(()=>bareng()&&kabari('aksi',{t:'gaya',S,n:shots.length}));
+ if(d.a=='see'&&shots.some(Boolean))kabari('aksi',{t:'lihat'});
+},true);
 /* kamera live antar perangkat (WebRTC, sinyal lewat Supabase) */
 const sinyal=(R,d)=>R.ch.send({type:'broadcast',event:'rtc',payload:{from:R.me,...d}});
 function peer(R,id){
