@@ -105,7 +105,7 @@ h1,h2,h3,.logo,footer b{text-shadow:0 0 6px #fff,0 0 18px #ff6fcf}button{filter:
 </div></div><div class="box" id="faq"><h3>FAQ</h3><details><summary>Apakah Queepix gratis?</summary><p>Ya, semua fitur yang aktif gratis, tanpa akun.</p></details><details><summary>Fotoku disimpan di mana?</summary><p>Diproses di perangkatmu dan tidak diunggah. Muat ulang halaman, foto hilang.</p></details><details><summary>Kenapa kamera tidak menyala?</summary><p>Buka di Chrome atau Safari lalu izinkan kamera. Aplikasi Claude tidak mendukung kamera.</p></details><details><summary>Bisa pakai foto dari galeri?</summary><p>Bisa. Tekan Upload photos, boleh pilih beberapa sekaligus.</p></details><details><summary>Bagaimana mengganti satu foto?</summary><p>Ketuk nomor frame atau fotonya, lalu pilih Jepret 1 atau Ganti file.</p></details><details><summary>Filter dan template bisa diganti setelah foto?</summary><p>Bisa, kapan saja sebelum diunduh.</p></details><details><summary>Format unduhan apa saja?</summary><p>Strip PNG, GIF, dan video 5 detik (MP4 atau WebM). Flipbook berupa GIF.</p></details><details><summary>Hasil tidak tersimpan, bagaimana?</summary><p>Izinkan unduhan, atau buka Preview lalu tahan gambarnya.</p></details><details><summary>Bisa dicetak?</summary><p>Bisa. Lebar PNG 600 px, cukup tajam untuk cetak selebar 2 inci.</p></details><details><summary>Apakah mode LDR sudah bisa?</summary><p>Sudah. Buat room, bagikan kodenya, lalu pembuat room menekan Mulai. Foto LDR dikirim lewat server ke temanmu supaya bisa digabung, tidak disimpan.</p></details><details><summary>Kebijakan refund</summary><p>Tidak ada pembayaran di situs ini, jadi tidak ada yang perlu direfund.</p></details></div>
 <footer><div><b>Queepix</b><p>Photobooth online gratis di browser.</p><p>Foto diproses di perangkatmu, kecuali mode LDR.</p><button data-go="ig">Instagram</button><button data-go="tt">TikTok</button><button data-go="kontak">Email</button></div><div><b>Mulai</b><button data-go="studio">Photobooth</button><button data-go="ldr">Foto LDR</button><button data-go="tutorial">Panduan</button></div><div><b>Bantuan</b><button data-go="faq">FAQ</button><button data-go="kontak">Kontak</button><button data-go="faq">Kebijakan Refund</button><button data-go="sk">Syarat & Ketentuan</button></div><div><b>Queepix</b><button data-go="about">Tentang kami</button><button data-go="qris">Dukung (QRIS)</button></div><p>© 2026 Queepix</p></footer></main>
 <dialog id="dlg"><div id="dc"></div><div class="row"><button data-go="close">Tutup</button></div></dialog>
-<div id="full" hidden><button id="close">Tutup</button><img id="img" alt="Hasil strip"></div>
+<div id="full" hidden><button id="close">Tutup</button> <button id="simpan" class="main">Simpan PNG</button><img id="img" alt="Hasil strip"></div>
 <script>
 const $=s=>document.querySelector(s),v=$('#v'),c=$('#c'),x=c.getContext('2d');
 /* HD: kode tetap memakai koordinat lebar 600, piksel asli 2x */
@@ -257,7 +257,8 @@ document.onclick=async e=>{
   case'all':snap(shots.map((_,i)=>i));break;
   case'one':snap([sel]);break;
   case'clear':shots.fill(null);sel=0;draw();break;
-  case'close':$('#full').hidden=true
+  case'close':$('#full').hidden=true;break;
+  case'simpan':save(await png(),'queepix.png')
  }
 };
 $('#file').onchange=async e=>{
@@ -290,7 +291,7 @@ function stripGif(){const o=mk(300,c.height/2),fr=[];for(let k=1;k<=shots.length
 let demoAt=0;
 async function demo(){
  const set=POSE_SET[demoAt%POSE_SET.length];demoAt++;
- try{shots=await Promise.all(shots.map(async(_,i)=>{const m=new Image;m.src=set.foto[i%set.foto.length];await m.decode();return crop(m,m.width,m.height)}));sel=0;anim=shots.length;draw();say(`Demo pose: ${set.nama}. Tekan lagi buat set lain.`)}
+ try{shots=await Promise.all(shots.map(async(_,i)=>{const m=new Image;m.src=set.foto[i%set.foto.length];await m.decode();return crop(m,m.width,m.height,0,1040,window.ldrOn?693:780)}));sel=0;anim=shots.length;draw();say(`Demo pose: ${set.nama}. Tekan lagi buat set lain.`)}
  catch(e){say('Foto contoh pose tidak ketemu di folder assets.')}
 }
 function show(h){$('#dc').innerHTML=h;$('#dlg').open||$('#dlg').showModal()}
@@ -348,6 +349,7 @@ async function masuk(code,pax){
  .on('broadcast',{event:'rtc'},({payload})=>rtc(R,payload).catch(e=>console.warn(e)))
  .on('broadcast',{event:'aksi'},({payload})=>aksi(R,payload))
  .on('broadcast',{event:'mulai'},({payload})=>jepret(R,payload))
+ .on('broadcast',{event:'hasil'},({payload})=>antre(R,()=>hasil(R,payload)))
  .on('broadcast',{event:'foto'},({payload})=>terima(R,payload))
  .subscribe(async st=>{
   if(st=='SUBSCRIBED'){await ch.track({at:Date.now(),pax});go(1)}
@@ -384,12 +386,35 @@ function terima(R,{set,slot,k,data}){
 /* tombol bersama: aksi satu orang berlaku di semua HP dalam room */
 const bareng=()=>room&&room.ids&&room.ids.length>1&&room.ids.includes(room.me);
 const kabari=(event,d)=>room.ch.send({type:'broadcast',event,payload:{from:room.me,...d}});
+/* kirim foto jadi (bukan cuma perintah) supaya layar teman sama persis */
+async function bagikan(lihat){
+ const R=room;if(!bareng())return;
+ for(let i=0;i<shots.length;i++){
+  const o=shots[i];if(!o)continue;
+  const s=mk(780,Math.round(780*o.height/o.width));s.getContext('2d').drawImage(o,0,0,s.width,s.height);
+  const isi=R.parts?.[i]?.filter(Boolean).length||0;
+  await kabari('hasil',{i,n:shots.length,utuh:!isi||isi==R.pax,at:demoAt,data:s.toDataURL('image/jpeg',.8)});
+ }
+ if(lihat)await kabari('aksi',{t:'lihat'});
+}
+const antre=(R,f)=>R.q=(R.q||Promise.resolve()).then(f).catch(e=>console.warn(e));
+async function hasil(R,d){
+ if(room!=R||d.from==R.me||!String(d.data).startsWith('data:image/jpeg')||!(d.n>=2&&d.n<=4&&d.i>=0&&d.i<d.n))return;
+ const m=new Image;m.src=d.data;await m.decode();
+ while(busy)await wait(300);
+ if(room!=R)return;
+ if(shots.length!=d.n){shots=Array.from({length:d.n},(_,i)=>shots[i]||null);R.set=null;sel=0;anim=d.n;refresh()}
+ if(shots[d.i]&&!d.utuh)return;
+ const o=mk(m.width,m.height);o.getContext('2d').drawImage(m,0,0);shots[d.i]=o;
+ if(R.parts)R.parts[d.i]=[];
+ demoAt=d.at;anim=shots.length;$('#dlg').close();if($('#studio').hidden)go(1);draw();
+ say('Foto dari teman sudah masuk. Simpan lewat tab 4. Simpan.');
+}
 function aksi(R,d){
- if(room!=R||busy)return;
- if(d.t=='demo'){demoAt=d.at;return demo()}
- if(d.from==R.me)return;
+ if(room!=R)return;
+ if(d.t=='lihat'){if(d.from!=R.me)antre(R,()=>shots.some(Boolean)&&see());return}
+ if(busy||d.from==R.me)return;
  if(d.t=='hapus'){shots.fill(null);R.set=null;sel=0;draw()}
- if(d.t=='lihat'&&shots.some(Boolean))see();
  if(d.t=='gaya'&&d.n>=2&&d.n<=4){
   Object.assign(S,d.S);
   if(d.n!=shots.length){shots=Array.from({length:d.n},(_,i)=>shots[i]||null);R.set=null;sel=0;anim=d.n}
@@ -398,15 +423,16 @@ function aksi(R,d){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!bareng())return;const d=b.dataset;
+ if(d.go=='done'){e.stopPropagation();if(!busy&&shots.some(Boolean)){see();bagikan(true)}return}
  if(['all','one','demo','clear'].includes(b.id)){
   e.stopPropagation();if(busy)return;
-  if(b.id=='demo')return kabari('aksi',{t:'demo',at:demoAt});
+  if(b.id=='demo')return demo().then(()=>{if(room?.parts)room.parts=shots.map(()=>[]);return bagikan()});
   if(b.id=='clear'){shots.fill(null);room.set=null;sel=0;draw();return kabari('aksi',{t:'hapus'})}
   const satu=b.id=='one';
   return kabari('mulai',{ids:room.ids,n:shots.length,set:satu&&room.set?room.set:rand(8),list:satu?[sel]:null});
  }
  if(d.k||d.n||d.tpl!=null)setTimeout(()=>bareng()&&kabari('aksi',{t:'gaya',S,n:shots.length}));
- if(d.a=='see'&&shots.some(Boolean))kabari('aksi',{t:'lihat'});
+ if(d.a&&!busy&&shots.some(Boolean))bagikan(d.a=='see');
 },true);
 /* kamera live antar perangkat (WebRTC, sinyal lewat Supabase) */
 const sinyal=(R,d)=>R.ch.send({type:'broadcast',event:'rtc',payload:{from:R.me,...d}});
